@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThermaNova - Advanced Temperature Converter</title>
+    <meta name="description" content="A beautiful, interactive, real-time temperature converter between Celsius, Fahrenheit, Kelvin, Rankine, and Réaumur. Featuring a live thermometer visualizer, quick presets, and history tracking.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative Glowing Spheres -->
+    <div class="sphere sphere-1" aria-hidden="true"></div>
+    <div class="sphere sphere-2" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <header>
+            <h1>ThermaNova</h1>
+            <p>Precise Temperature Conversion &amp; Visualization</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Column: Converter Core -->
+            <section class="panel" aria-labelledby="converter-title">
+                <h2 id="converter-title" class="panel-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Temperature Converter
+                </h2>
+
+                <div class="inputs-container">
+                    <!-- Celsius Input -->
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="celsius">Celsius</label>
+                            <span class="unit-symbol">°C</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="number" id="celsius" class="temp-input" placeholder="0.0" step="any">
+                            <button type="button" id="copy-celsius" class="copy-btn" title="Copy to clipboard" aria-label="Copy Celsius value">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Fahrenheit Input -->
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="fahrenheit">Fahrenheit</label>
+                            <span class="unit-symbol">°F</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="number" id="fahrenheit" class="temp-input" placeholder="32.0" step="any">
+                            <button type="button" id="copy-fahrenheit" class="copy-btn" title="Copy to clipboard" aria-label="Copy Fahrenheit value">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kelvin Input -->
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="kelvin">Kelvin</label>
+                            <span class="unit-symbol">K</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="number" id="kelvin" class="temp-input" placeholder="273.15" step="any">
+                            <button type="button" id="copy-kelvin" class="copy-btn" title="Copy to clipboard" aria-label="Copy Kelvin value">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Toggle Button -->
+                    <button type="button" id="advanced-toggle" class="advanced-toggle-btn" aria-expanded="false" aria-controls="advanced-scales">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        Advanced Scales (Rankine, Réaumur)
+                    </button>
+
+                    <!-- Advanced Scales Panel -->
+                    <div id="advanced-scales" class="advanced-panel" aria-hidden="true">
+                        <!-- Rankine Input -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="rankine">Rankine</label>
+                                <span class="unit-symbol">°Ra</span>
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="number" id="rankine" class="temp-input" placeholder="491.67" step="any">
+                                <button type="button" id="copy-rankine" class="copy-btn" title="Copy to clipboard" aria-label="Copy Rankine value">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Réaumur Input -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="reaumur">Réaumur</label>
+                                <span class="unit-symbol">°Re</span>
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="number" id="reaumur" class="temp-input" placeholder="0.0" step="any">
+                                <button type="button" id="copy-reaumur" class="copy-btn" title="Copy to clipboard" aria-label="Copy Réaumur value">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preset Quick Select -->
+                <div class="presets-section">
+                    <h3 style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Quick Presets</h3>
+                    <div class="presets-grid">
+                        <button type="button" class="preset-card" data-celsius="-273.15" id="preset-absolute-zero">
+                            <div class="preset-name">Absolute Zero</div>
+                            <div class="preset-value">-273.15 °C</div>
+                        </button>
+                        <button type="button" class="preset-card" data-celsius="0" id="preset-water-freezes">
+                            <div class="preset-name">Water Freezes</div>
+                            <div class="preset-value">0 °C</div>
+                        </button>
+                        <button type="button" class="preset-card" data-celsius="20" id="preset-room-temp">
+                            <div class="preset-name">Room Temp</div>
+                            <div class="preset-value">20 °C</div>
+                        </button>
+                        <button type="button" class="preset-card" data-celsius="37" id="preset-body-temp">
+                            <div class="preset-name">Body Temp</div>
+                            <div class="preset-value">37 °C</div>
+                        </button>
+                        <button type="button" class="preset-card" data-celsius="100" id="preset-water-boils">
+                            <div class="preset-name">Water Boils</div>
+                            <div class="preset-value">100 °C</div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Visualizer & History -->
+            <section class="panel" aria-labelledby="visualizer-title">
+                <h2 id="visualizer-title" class="panel-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Live Visualizer
+                </h2>
+
+                <div class="visualizer-card">
+                    <!-- Toggle which scale the visualizer focuses on for ticks -->
+                    <div class="visualizer-toggles" role="group" aria-label="Visualizer unit scale selector">
+                        <button type="button" id="vis-toggle-c" class="vis-toggle-btn active" data-unit="C">°C</button>
+                        <button type="button" id="vis-toggle-f" class="vis-toggle-btn" data-unit="F">°F</button>
+                        <button type="button" id="vis-toggle-k" class="vis-toggle-btn" data-unit="K">K</button>
+                    </div>
+
+                    <!-- SVG Thermometer Graphic -->
+                    <div class="thermometer-container">
+                        <svg class="thermometer-svg thermo-glow" viewBox="0 0 120 240">
+                            <defs>
+                                <!-- Gradients that update dynamically in CSS based on temp-theme variable -->
+                                <linearGradient id="liquid-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--temp-theme-end, var(--temp-cold-end))" />
+                                    <stop offset="100%" stop-color="var(--temp-theme-start, var(--temp-cold-start))" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Scale Ticks & Markers (Tick values updated dynamically in JS) -->
+                            <g id="ticks" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5">
+                                <!-- Generated by JS for adaptability, placeholder shown here -->
+                                <line x1="78" y1="35" x2="88" y2="35" />
+                                <line x1="78" y1="65" x2="85" y2="65" />
+                                <line x1="78" y1="95" x2="88" y2="95" />
+                                <line x1="78" y1="125" x2="85" y2="125" />
+                                <line x1="78" y1="155" x2="88" y2="155" />
+                            </g>
+                            <g id="tick-labels" fill="var(--text-muted)" font-size="10" font-weight="500">
+                                <!-- Dynamic labels -->
+                            </g>
+
+                            <!-- Outer Glass Tube -->
+                            <rect x="50" y="20" width="20" height="160" rx="10" class="thermo-glass" />
+                            <circle cx="60" cy="190" r="22" class="thermo-glass" />
+
+                            <!-- Glass reflection highlights -->
+                            <path d="M54 30 L54 165" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" stroke-linecap="round" />
+                            <path d="M44 180 A16 16 0 0 1 54 172" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5" />
+
+                            <!-- Liquid inside (Height and color managed by CSS/JS) -->
+                            <circle cx="60" cy="190" r="17" class="thermo-bulb" />
+                            <rect id="thermo-liquid" x="55" y="175" width="10" height="10" rx="5" class="thermo-liquid" />
+                        </svg>
+
+                        <!-- Floating Temperature Overlay -->
+                        <div class="temperature-display-overlay">
+                            <span id="overlay-value" class="temp-overlay-val">0.0°C</span>
+                            <span id="overlay-desc" class="temp-overlay-desc">Freezing</span>
+                        </div>
+                    </div>
+
+                    <!-- Conversion History Log -->
+                    <div class="history-section">
+                        <div class="history-header">
+                            <span>Conversion History</span>
+                            <button type="button" id="clear-history" class="clear-history-btn">Clear All</button>
+                        </div>
+                        <div id="history-list" class="history-list">
+                            <!-- Dynamically filled with items -->
+                            <div class="history-empty">No history yet. Type a value to start.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Information Cards -->
+        <section class="info-section" aria-label="Temperature scale details">
+            <div class="info-card">
+                <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Understanding the Scales
+                </h3>
+                <p><strong>Celsius (°C)</strong> is based on water freezing at 0° and boiling at 100°. <strong>Fahrenheit (°F)</strong> sets these points at 32° and 212° respectively. <strong>Kelvin (K)</strong> is the thermodynamic standard, starting at absolute zero (0 K, equivalent to -273.15°C).</p>
+            </div>
+            <div class="info-card">
+                <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Advanced Scale Facts
+                </h3>
+                <p><strong>Rankine (°Ra)</strong> is the absolute scale equivalent of Fahrenheit, where absolute zero is 0°Ra. <strong>Réaumur (°Re)</strong> was historically used in Europe, defining the freezing and boiling points of water as 0°Re and 80°Re.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed with precision. Active workspace: <a href="#" onclick="return false;">SKILL CRAFT TASK 1</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
